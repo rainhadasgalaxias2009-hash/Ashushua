@@ -1,1195 +1,1105 @@
-repeat task.wait() until game:IsLoaded()
-
-local Players          = game:GetService("Players")
-local RunService       = game:GetService("RunService")
-local UserInputService = game:GetService("UserInputService")
-
-local plr       = Players.LocalPlayer
-local playerGui = plr:WaitForChild("PlayerGui")
-
-local function getChar()
-    return plr.Character or plr.CharacterAdded:Wait()
+-- FULL IDENTIFY V6
+local PS=game:GetService("Players")
+local CG=game:GetService("CoreGui")
+local TS=game:GetService("TweenService")
+local RS=game:GetService("RunService")
+local UIS=game:GetService("UserInputService")
+local LP=PS.LocalPlayer
+local U,R,pc,ip,pr,sp,tw,V2,UD=UDim2.new,Color3.fromRGB,pcall,ipairs,pairs,task.spawn,task.wait,Vector2.new,UDim.new
+local function GPC(o,p,f) return o:GetPropertyChangedSignal(p):Connect(f) end
+local function ff(o,n,r) return o:FindFirstChild(n,r) end
+local function ffc(o,c) return o:FindFirstChildOfClass(c) end
+local function esc(s) return (s:gsub("(%W)","%%%1")) end
+local eo=setmetatable({},{__mode="k"})
+local hk=false
+do
+pc(function()
+local oN
+oN=hookfunction(Instance.new,newcclosure(function(c,p)
+local o=oN(c,p)
+if checkcaller() then eo[o]=true end
+return o
+end))
+hk=true
+end)
+pc(function()
+local oI
+oI=hookmetamethod(game,"__newindex",newcclosure(function(self,k,v)
+if k=="Parent" and checkcaller() then
+pc(function()
+if typeof(self)=="Instance" and (self:IsA("LayerCollector") or self:IsA("GuiObject")) then eo[self]=true end
+end)
 end
-
-local char = getChar()
-local hum  = char:FindFirstChildWhichIsA("Humanoid")
-
--- ================= AIMLOCK =================
-local aimActive = false
-local aimTarget = nil
-local aimPred   = 0.165
-local aimPart   = "Head"
-local playerESPActive = false  -- ← AQUI no topo
-
-local createPlayerESP -- declaração antecipada
-local function clearAimESP()
-    local target = aimTarget
-    for _, esp in pairs(workspace:GetDescendants()) do
-        if esp.Name == "AimESP_Folder" then esp:Destroy() end
-    end
-    -- Instantâneo, sem task.wait
-    if playerESPActive and target and target.Character then
-        createPlayerESP(target)
-    end
+return oI(self,k,v)
+end))
+hk=true
+end)
 end
-
-local function createAimESP(player)
-    -- Limpa AimESP anterior SEM recriar PlayerESP
-    for _, esp in pairs(workspace:GetDescendants()) do
-        if esp.Name == "AimESP_Folder" then esp:Destroy() end
-    end
-
-    if not player.Character then return end
-    if player.Character:FindFirstChild("AimESP_Folder") then return end
-
-    -- Remove PlayerESP do alvo pra não conflitar
-    local existing = player.Character:FindFirstChild("PlayerESP_Folder")
-    if existing then existing:Destroy() end
-
-    local folder = Instance.new("Folder"); folder.Name = "AimESP_Folder"; folder.Parent = player.Character
-
-    local bgui = Instance.new("BillboardGui")
-    bgui.Size = UDim2.new(0,200,0,50); bgui.MaxDistance = 2000
-    bgui.StudsOffset = Vector3.new(0,3,0)
-    bgui.AlwaysOnTop = true; bgui.Parent = folder; bgui.Adornee = player.Character
-
-    local text = Instance.new("TextLabel"); text.Size = UDim2.new(1,0,1,0)
-    text.BackgroundTransparency = 1; text.TextStrokeTransparency = 0
-    text.Font = Enum.Font.GothamBold; text.TextSize = 14; text.Parent = bgui
-
-    local hl = Instance.new("Highlight")
-    hl.FillColor = Color3.fromRGB(140,60,220)
-    hl.OutlineColor = Color3.fromRGB(200,130,255)
-    hl.OutlineTransparency = 0; hl.FillTransparency = 0.5
-    hl.Parent = folder; hl.Adornee = player.Character
-
-    local ph = player.Character:FindFirstChildOfClass("Humanoid")
-
-    local function updateAimESP()
-        if not (ph and text and text.Parent) then return end
-        text.Text       = player.Name .. "  " .. math.floor(ph.Health) .. "/" .. math.floor(ph.MaxHealth)
-        text.TextColor3 = Color3.fromRGB(200,130,255)
-        hl.FillColor    = Color3.fromRGB(140,60,220)
-    end
-
-    updateAimESP()
-
-    if ph then
-        ph.HealthChanged:Connect(updateAimESP)
-        ph.Died:Connect(function()
-            if hl and hl.Parent then hl.FillColor = Color3.fromRGB(10,10,10) end
-            if text and text.Parent then
-                text.Text = player.Name .. "  MORTO"
-                text.TextColor3 = Color3.fromRGB(10,10,10)
-            end
-        end)
-    end
+local sd,sl,od,fd,fi={},{},{},{},{}
+local cp,cl
+local cn,rvn={},{}
+local no=setmetatable({},{__mode="k"})
+local cf={cloneSkin=true,cloneNametag=true,safeNames=false,setHumanoidName=false,r15Shape=true,sortLevel=true}
+local HK=Enum.KeyCode.RightControl
+local iF=(game.PlaceId==893973440)
+local iV=(game.PlaceId==93978595733734 or game.GameId==6739698191)
+local rcn={RobloxGui=1,ThemeProvider=1,TopBarApp=1,TopBar=1,PlayerList=1,Chat=1,BubbleChat=1,ExperienceChat=1,PurchasePrompt=1,RobloxPromptGui=1,RobloxNetworkPauseNotification=1,InGameMenu=1,ControlGui=1,TouchGui=1,VoiceChat=1,FoundationOverlay=1,Backpack=1,HealthGui=1,EmotesMenu=1,DevConsoleMaster=1,TeleportGui=1,RobloxLoadingGui=1,InspectMenu=1,PlayerListMaster=1,ScreenshotHud=1,ChatWindow=1,VRHub=1,Freecam=1,RbxCaptureFlow=1,AvatarEditorPrompts=1,ErrorPrompt=1,RobloxCoreGuis=1,DynamicThumbstick=1,TouchControlGui=1,MobileControls=1,JumpButton=1,ContextActionGui=1,GamepadMenuGui=1,VehicleHud=1,ControlScript=1,PlayerModule=1,CaptureGui=1,UserInputGui=1}
+local kg,hx={},{}
+local function irn(n)
+if rcn[n] then return true end
+local l=n:lower()
+for _,w in ip({"touch","control","thumbstick","jump","roblox"}) do if l:find(w,1,true) then return true end end
+return false
 end
-
-local function getPredicted(target)
-    local part = target.Character[aimPart]
-    local vel  = part.Velocity
-    if vel.Magnitude < 1 then return part.Position end
-    return part.Position + (vel * aimPred)
+local C={bg=R(8,12,8),panel=R(12,18,12),card=R(16,26,16),header=R(10,16,10),accent=R(0,220,80),accent2=R(0,180,60),glow=R(0,255,100),green=R(60,200,100),red=R(200,60,60),yellow=R(200,180,40),text=R(200,255,210),subtext=R(100,160,110),border=R(0,120,50),border2=R(0,60,25),btnGreen=R(0,150,55),btnRed=R(160,40,40),black=R(0,0,0),yellow2=R(255,215,0)}
+local GB,GM=Enum.Font.GothamBold,Enum.Font.Gotham
+local XL=Enum.TextXAlignment.Left
+local function N(c,p,par) local o=Instance.new(c) for k,v in pr(p) do o[k]=v end if par then o.Parent=par end return o end
+local function aC(p,r) return N("UICorner",{CornerRadius=UD(0,r or 8)},p) end
+local function aS(p,c,t) return N("UIStroke",{Color=c or C.border,Thickness=t or 1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border},p) end
+local function tween(o,p,t,s,d) TS:Create(o,TweenInfo.new(t or .25,s or Enum.EasingStyle.Quart,d or Enum.EasingDirection.Out),p):Play() end
+local function mg(d,p) for k,v in pr(p) do d[k]=v end return d end
+local function F(par,p,r,st) local o=N("Frame",mg({BorderSizePixel=0,BackgroundColor3=C.card},p),par) if r then aC(o,r) end if st then aS(o,st,1) end return o end
+local function L(par,p) return N("TextLabel",mg({BackgroundTransparency=1,Font=GM,TextColor3=C.text,TextSize=11,TextXAlignment=XL},p),par) end
+local function B(par,p,r) local b=N("TextButton",mg({Font=GB,TextSize=11,BorderSizePixel=0,TextColor3=C.text},p),par) aC(b,r or 7) return b end
+local function hover(b,a,h) b.MouseEnter:Connect(function() tween(b,{BackgroundColor3=h},.12) end) b.MouseLeave:Connect(function() tween(b,{BackgroundColor3=a},.12) end) end
+local function focusFx(tb,fr)
+local function reset(c) for _,s in ip(fr:GetChildren()) do if s:IsA("UIStroke") then s:Destroy() end end aS(fr,c,1) end
+tb.Focused:Connect(function() tween(fr,{BackgroundColor3=R(20,35,20)},.15) reset(C.accent) end)
+tb.FocusLost:Connect(function() tween(fr,{BackgroundColor3=C.card},.15) reset(C.border2) end)
 end
-
-local bodyPartNames = {"Head","Torso","HumanoidRootPart","Left Arm","Right Arm","Left Leg","Right Leg"}
-
-local function findNearestEnemy()
-    local best   = math.huge
-    local found  = nil
-    local cam    = workspace.CurrentCamera
-    local center = Vector2.new(cam.ViewportSize.X / 2, cam.ViewportSize.Y / 2)
-    local myChar = getChar()
-
-    for _, p in ipairs(Players:GetPlayers()) do
-        if p ~= plr and p.Character then
-            local h = p.Character:FindFirstChildOfClass("Humanoid")
-            if h and h.Health > 0 then
-
-                -- Pega a menor distância entre TODAS as partes do corpo
-                local bestDist = math.huge
-                for _, partName in ipairs(bodyPartNames) do
-                    local part = p.Character:FindFirstChild(partName)
-                    if part then
-                        local vp, vis = cam:WorldToViewportPoint(part.Position)
-                        if vis and vp.Z > 0 then
-                            local d = (center - Vector2.new(vp.X, vp.Y)).Magnitude
-                            if d < bestDist then bestDist = d end
-                        end
-                    end
-                end
-
-                if bestDist < best then
-                    -- Raycast pra checar se tem alguém na frente
-                    local torso = p.Character:FindFirstChild("Torso") or p.Character:FindFirstChild("HumanoidRootPart")
-                    if torso then
-                        local origin = cam.CFrame.Position
-                        local dir    = (torso.Position - origin)
-                        local params = RaycastParams.new()
-                        params.FilterDescendantsInstances = {myChar}
-                        params.FilterType = Enum.RaycastFilterType.Exclude
-                        local ray = workspace:Raycast(origin, dir, params)
-                        -- Só seleciona se o raycast bater no próprio personagem alvo (não em outro)
-                        if ray and ray.Instance and ray.Instance:IsDescendantOf(p.Character) then
-                            best = bestDist
-                            found = p
-                        end
-                    end
-                end
-            end
-        end
-    end
-    return found
+local ohd={}
+local function swN(t)
+for _,p in ip(PS:GetPlayers()) do
+local d=sd[p.UserId]
+if d then
+t=t:gsub("@"..esc(p.Name),"§§"..p.UserId.."§§")
+t=t:gsub(esc(p.DisplayName),d.fakeDN)
+t=t:gsub(esc(p.Name),d.fakeName)
+t=t:gsub("§§"..p.UserId.."§§","@"..d.fakeName)
 end
-
-RunService.RenderStepped:Connect(function()
-    if aimActive and aimTarget and aimTarget.Character and aimTarget.Character:FindFirstChild(aimPart) then
-        local ph = aimTarget.Character:FindFirstChildOfClass("Humanoid")
-
-        -- Solta só se HP for exatamente 0
-        if ph and ph.Health == 0 then
-    aimActive = false
-    clearAimESP()  -- ← antes do nil
-    aimTarget = nil
-    updateAimBtn()
-    return
 end
-
-        local cam = workspace.CurrentCamera
-        local pos = getPredicted(aimTarget)
-        if cam.CameraType ~= Enum.CameraType.Custom then cam.CameraType = Enum.CameraType.Custom end
-        cam.CFrame = cam.CFrame:Lerp(CFrame.new(cam.CFrame.Position, pos), 0.40)
-    elseif aimActive then
-    aimActive = false
-    clearAimESP()  -- ← antes do nil
-    aimTarget = nil
-    updateAimBtn()
+return t
+end
+local function sil(root)
+for _,o in ip(root:GetDescendants()) do
+if o:IsA("TextLabel") and o.Text~="" then local n=swN(o.Text) if n~=o.Text then o.Text=n end end
+end
+end
+local hl=setmetatable({},{__mode="k"})
+local function hL(l)
+if hl[l] then return end
+local function fix()
+if not cf.safeNames then return end
+local t=l.Text
+if t~="" then local n=swN(t) if n~=t then l.Text=n end end
+end
+hl[l]=fix
+GPC(l,"Text",fix)
+fix()
+end
+local function hBb(g)
+for _,d in ip(g:GetDescendants()) do if d:IsA("TextLabel") then hL(d) end end
+g.DescendantAdded:Connect(function(d) if d:IsA("TextLabel") then hL(d) end end)
+end
+local function sBb(root)
+for _,o in ip(root:GetDescendants()) do if o:IsA("BillboardGui") then hBb(o) end end
+root.DescendantAdded:Connect(function(o) if o:IsA("BillboardGui") then hBb(o) end end)
+end
+local function rBb() for _,f in pr(hl) do pc(f) end end
+sp(function()
+sBb(workspace)
+local pg=LP:WaitForChild("PlayerGui",10)
+if pg then sBb(pg) end
+end)
+local function aNT(plr,fdn,fr)
+local ch=plr.Character
+if not ch then return end
+local hum=ffc(ch,"Humanoid")
+if cf.safeNames then
+sil(ch)
+if cf.setHumanoidName and hum then
+ohd[plr.UserId]=ohd[plr.UserId] or hum.DisplayName
+if hum.DisplayName~=fdn then hum.DisplayName=fdn end
+end
+return
+end
+if not hum then return end
+ohd[plr.UserId]=ohd[plr.UserId] or hum.DisplayName
+local nm=cf.cloneNametag and fdn or (fr or plr.Name)
+hum.DisplayName=nm
+local head=ff(ch,"Head")
+if head then
+for _,b in ip(head:GetChildren()) do
+if b:IsA("BillboardGui") then
+for _,l in ip(b:GetDescendants()) do
+if l:IsA("TextLabel") and not l.Text:find("^@") then l.Text=nm end
+end
+end
+end
+end
+end
+local function rNT(plr)
+local u=plr.UserId
+if ohd[u] then
+local h=plr.Character and ffc(plr.Character,"Humanoid")
+if h then h.DisplayName=ohd[u] end
+ohd[u]=nil
+end
+end
+local function fUD(un)
+local ok,uid=pc(function() return PS:GetUserIdFromNameAsync(un) end)
+if not ok or not uid then return nil end
+local rn=un
+pc(function() local n=PS:GetNameFromUserIdAsync(uid) if n then rn=n end end)
+local dn=rn
+local rf=request or (syn and syn.request) or (http and http.request)
+if rf then
+local ok2,res=pc(rf,{Url="https://users.roblox.com/v1/users/"..uid,Method="GET"})
+if ok2 and res and res.StatusCode==200 then
+local x=res.Body:match('"displayName"%s*:%s*"([^"]+)"')
+if x then dn=x end
+end
+end
+local dok,desc=pc(function() return PS:GetHumanoidDescriptionFromUserId(uid) end)
+return {uid=uid,name=rn,dn=dn,desc=dok and desc or nil}
+end
+local R6P={"Head","Torso","Left Arm","Right Arm","Left Leg","Right Leg"}
+local R15P={"Head","UpperTorso","LowerTorso","LeftUpperArm","LeftLowerArm","LeftHand","RightUpperArm","RightLowerArm","RightHand","LeftUpperLeg","LeftLowerLeg","LeftFoot","RightUpperLeg","RightLowerLeg","RightFoot"}
+local SKIPC={Attachment=1,Decal=1,Texture=1,SurfaceAppearance=1,WrapTarget=1,WrapLayer=1}
+local function swP(ch,s,d)
+local n=s:Clone()
+local mc={}
+for _,c in ip(n:GetChildren()) do
+if c:IsA("Motor6D") then mc[c.Name]={c.C0,c.C1} c:Destroy() end
+end
+n.CFrame=d.CFrame n.Anchored=false
+n.CanCollide=d.CanCollide n.Massless=d.Massless n.CanTouch=d.CanTouch n.CanQuery=d.CanQuery
+pc(function() n.CollisionGroup=d.CollisionGroup end)
+n.Parent=ch
+for _,c in ip(d:GetChildren()) do
+if not SKIPC[c.ClassName] and c.Name~="OriginalSize" then c.Parent=n end
+end
+for _,o in ip(ch:GetDescendants()) do
+if o:IsA("JointInstance") then
+if o.Part0==d then o.Part0=n end
+if o.Part1==d then o.Part1=n end
+local m=mc[o.Name]
+if m and o.Parent==n and o:IsA("Motor6D") then o.C0,o.C1=m[1],m[2] end
+end
+end
+d:Destroy()
+end
+local KEEPN={Hammer=1,Gemstone=1,BackH=1,BackG=1,SkinH=1,SkinG=1}
+local function keepObj(v)
+return KEEPN[v.Name]~=nil or v.Name:find("^Packed")~=nil or v:GetAttribute("BIOwned")==true
+end
+local function aDC(ch,desc,plr)
+if not ch or not desc then return end
+local hum=ffc(ch,"Humanoid")
+if not hum then return end
+for _,v in ip(ch:GetChildren()) do
+if not keepObj(v) and (v:IsA("Accessory") or v:IsA("Accoutrement") or v:IsA("Shirt") or v:IsA("Pants") or v:IsA("ShirtGraphic") or v:IsA("CharacterMesh")) then v:Destroy() end
+end
+sp(function()
+local ok,model=pc(function() return PS:CreateHumanoidModelFromDescription(desc,hum.RigType) end)
+if not ok or not model then return end
+tw(.05)
+if not ch.Parent then model:Destroy() return end
+local sBC=ffc(model,"BodyColors")
+local dBC=ffc(ch,"BodyColors") or N("BodyColors",{},ch)
+if sBC then
+for _,k in ip({"HeadColor3","TorsoColor3","LeftArmColor3","RightArmColor3","LeftLegColor3","RightLegColor3"}) do dBC[k]=sBC[k] end
+end
+local isR6=hum.RigType==Enum.HumanoidRigType.R6
+local shape=(not isR6) and cf.r15Shape
+local rn=hum.RequiresNeck
+if shape then pc(function() hum.RequiresNeck=false hum:SetStateEnabled(Enum.HumanoidStateType.Dead,false) end) end
+for _,pn in ip(isR6 and R6P or R15P) do
+local s,d=ff(model,pn),ff(ch,pn)
+if s and d and d:IsA("BasePart") and s:IsA("BasePart") then
+if shape then swP(ch,s,d)
+else
+d.Color=s.Color
+if isR6 then
+local sm,dm=ffc(s,"SpecialMesh"),ffc(d,"SpecialMesh")
+if sm then
+if dm then dm.MeshId,dm.TextureId,dm.Scale,dm.Offset,dm.MeshType=sm.MeshId,sm.TextureId,sm.Scale,sm.Offset,sm.MeshType
+else sm:Clone().Parent=d end
+end
+end
+end
+end
+end
+if shape then
+local sh=ffc(model,"Humanoid")
+if sh then pc(function() hum.HipHeight=sh.HipHeight end) end
+end
+local sH,dH=ff(model,"Head"),ff(ch,"Head")
+if sH and dH then
+for _,d in ip(dH:GetChildren()) do if d:IsA("Decal") then d:Destroy() end end
+for _,d in ip(sH:GetChildren()) do if d:IsA("Decal") then d:Clone().Parent=dH end end
+end
+for _,it in ip(model:GetChildren()) do
+if it:IsA("Shirt") or it:IsA("Pants") or it:IsA("ShirtGraphic") or it:IsA("CharacterMesh") then it:Clone().Parent=ch end
+end
+for _,it in ip(model:GetChildren()) do
+if it:IsA("Accessory") or it:IsA("Accoutrement") then
+local cl=it:Clone()
+local h=ff(cl,"Handle")
+if h then
+for _,w in ip(h:GetChildren()) do if w:IsA("Weld") or w:IsA("Motor6D") then w:Destroy() end end
+local welded=false
+for _,att in ip(h:GetChildren()) do
+if att:IsA("Attachment") then
+for _,bn in ip(isR6 and R6P or R15P) do
+local part=ff(ch,bn)
+if part and part:IsA("BasePart") then
+local m=ff(part,att.Name)
+if m and m:IsA("Attachment") then
+N("Weld",{Name="AccessoryWeld",Part0=part,Part1=h,C0=m.CFrame,C1=att.CFrame},h)
+welded=true break
+end
+end
+end
+if welded then break end
+end
+end
+if not welded and dH then N("Weld",{Name="AccessoryWeld",Part0=dH,Part1=h},h) end
+end
+cl.Parent=ch
+end
+end
+model:Destroy()
+if shape then
+tw(.2)
+pc(function() hum.RequiresNeck=rn hum:SetStateEnabled(Enum.HumanoidStateType.Dead,true) end)
 end
 end)
-
-UserInputService.InputBegan:Connect(function(input, proc)
-    if not proc and input.KeyCode == Enum.KeyCode.C then
-        aimActive = not aimActive
-        if aimActive then
-            aimTarget = findNearestEnemy()
-            if aimTarget then createAimESP(aimTarget) end
-        else
-    clearAimESP()  -- ← antes do nil
-    aimTarget = nil
 end
-        updateAimBtn()
-    end
+local function sSL(plr,desc,fdn,fr)
+local u=plr.UserId
+if sl[u] then task.cancel(sl[u]) end
+sl[u]=sp(function()
+local last
+while true do
+local ch=plr.Character
+if ch and ch~=last and ch:WaitForChild("Humanoid",5) then
+if cf.cloneSkin then aDC(ch,desc,plr) end
+aNT(plr,fdn,fr)
+last=ch
+end
+if last and last==plr.Character then aNT(plr,fdn,fr) end
+tw(.5)
+end
 end)
-
--- ================= NO RECOIL (FIX COMPLETO) =================
-local noRecoilOrigNew   = nil
-local noRecoilAmmoConn  = nil
-local noRecoilCharConn  = nil
-
-local function patchCurrentTool()
-    local char = getChar()
-    if not char then return end
-
-    local tool = char:FindFirstChildOfClass("Tool")
-    if not tool then return end
-
-    for _, v in pairs(getgc(true)) do
-        if type(v) == "table" then
-            if rawget(v, "RecoilFunction") and rawget(v, "Tool") == tool then
-                v.RecoilFunction = function() end
-            end
-        end
-    end
 end
-
-local function enableNoRecoil()
-    RunService:UnbindFromRenderStep("NoRecoil")
-
-    if noRecoilAmmoConn then noRecoilAmmoConn:Disconnect(); noRecoilAmmoConn = nil end
-    if noRecoilCharConn then noRecoilCharConn:Disconnect(); noRecoilCharConn = nil end
-
-    -- 🔥 1. Hook global (armas futuras)
-    -- Zera camShake da arma atual se existir
-task.spawn(function()
-    while noRecoilOrigNew do  -- enquanto no recoil estiver ativo
-        local c = getChar()
-        if c then
-            for _, v in pairs(getgc(true)) do
-                if type(v) == "table" then
-                    local cs = rawget(v, "camShake")
-                    local tool = rawget(v, "Tool")
-                    if cs and tool and tool.Parent == c then
-                        pcall(function() cs:Stop() end)
-                        pcall(function() cs:Start() end)
-                    end
-                end
-            end
-        end
-        task.wait(0.1)
-    end
+local function xSL(plr)
+local u=plr.UserId
+if sl[u] then task.cancel(sl[u]) sl[u]=nil end
+end
+local function mine(o)
+local g=o:FindFirstAncestorWhichIsA("ScreenGui")
+return g~=nil and g:GetAttribute("BIOwned")==true
+end
+local function aTO(o)
+if mine(o) then return end
+if (o:IsA("TextLabel") or o:IsA("TextButton")) and #o.Text>0 then
+local t=swN(o.Text)
+if t~=o.Text then o.Text=t end
+end
+if o:IsA("ImageLabel") or o:IsA("ImageButton") then
+local img=o.Image or ""
+for _,p in ip(PS:GetPlayers()) do
+local d=sd[p.UserId]
+if d and d.fakeUID and img:find(tostring(p.UserId),1,true) then o.Image=img:gsub(tostring(p.UserId),tostring(d.fakeUID)) end
+end
+end
+end
+local hO=setmetatable({},{__mode="k"})
+local function hOb(o)
+if hO[o] then return end
+hO[o]=true
+local prop=(o:IsA("TextLabel") or o:IsA("TextButton")) and "Text" or ((o:IsA("ImageLabel") or o:IsA("ImageButton")) and "Image")
+if prop then
+GPC(o,prop,function()
+for _,d in pr(sd) do if d then aTO(o) break end end
 end)
-
-    if ok and gunMod and not noRecoilOrigNew then
-        noRecoilOrigNew = gunMod.New
-        gunMod.New = function(...)
-            local obj = noRecoilOrigNew(...)
-            obj.RecoilFunction = function() end
-            return obj
-        end
-    end
-
-    -- 🔥 2. Patch arma atual
-    patchCurrentTool()
-
-    -- 🔥 3. Detecta arma equipada
-    local function watchTool(tool)
-        if noRecoilAmmoConn then noRecoilAmmoConn:Disconnect() end
-
-        local lastAmmo = tool:GetAttribute("Ammo")
-        noRecoilAmmoConn = tool:GetAttributeChangedSignal("Ammo"):Connect(function()
-            local newAmmo = tool:GetAttribute("Ammo")
-            if newAmmo and lastAmmo and newAmmo < lastAmmo then
-                -- só usado pro fallback da câmera
-            end
-            lastAmmo = newAmmo
-        end)
-
-        -- 🔥 patch sempre que pegar arma
-        patchCurrentTool()
-    end
-
-    local c = getChar()
-    local t = c:FindFirstChildOfClass("Tool")
-    if t then watchTool(t) end
-
-    noRecoilCharConn = c.ChildAdded:Connect(function(child)
-        if child:IsA("Tool") then
-            task.wait(0.1)
-            watchTool(child)
-        end
-    end)
-
-    -- 🔥 4. Fallback anti-recoil (caso algo escape)
-    local cam        = workspace.CurrentCamera
-    local savedPitch = nil
-    local lastFired  = 0
-
-    RunService:BindToRenderStep("NoRecoil", Enum.RenderPriority.Camera.Value + 1, function()
-        local rx, ry, _ = cam.CFrame:ToEulerAnglesYXZ()
-
-        if savedPitch == nil then
-            savedPitch = rx
-            return
-        end
-
-        if tick() - lastFired < 0.15 then
-            cam.CFrame = CFrame.new(cam.CFrame.Position)
-                * CFrame.fromEulerAnglesYXZ(savedPitch, ry, 0)
-        else
-            savedPitch = rx
-        end
-    end)
 end
-
-local function disableNoRecoil()
-    RunService:UnbindFromRenderStep("NoRecoil")
-
-    if noRecoilAmmoConn then noRecoilAmmoConn:Disconnect(); noRecoilAmmoConn = nil end
-    if noRecoilCharConn then noRecoilCharConn:Disconnect(); noRecoilCharConn = nil end
-
-    -- restaura módulo original
-    if noRecoilOrigNew then
-        local ok, gunMod = pcall(function()
-            return require(game:GetService("ReplicatedStorage").Modules.ItemModules.Gun.LocalGunModule)
-        end)
-        if ok and gunMod then
-            gunMod.New = noRecoilOrigNew
-        end
-        noRecoilOrigNew = nil
-    end
 end
-
--- ================= NO SPREAD =================
-local noSpreadConn = nil
-
-local function enableNoSpread()
-    if noSpreadConn then noSpreadConn:Disconnect(); noSpreadConn = nil end
-    noSpreadConn = RunService.RenderStepped:Connect(function()
-        local c = getChar()
-        if not c then return end
-        local tool = c:FindFirstChildOfClass("Tool")
-        if tool then
-            for _, obj in ipairs({tool, table.unpack(tool:GetDescendants())}) do
-                pcall(function()
-                    for _, attr in ipairs({"Spread","SpreadAmount","BulletSpread","Inaccuracy","spread","CurrentSpread"}) do
-                        if obj:GetAttribute(attr) ~= nil then obj:SetAttribute(attr, 0) end
-                    end
-                end)
-            end
-            local crosshairUI = plr.PlayerGui:FindFirstChild("PlayerGUI") and plr.PlayerGui.PlayerGUI:FindFirstChild("CrosshairUI")
-            if crosshairUI then
-                for _, obj in ipairs(crosshairUI:GetDescendants()) do
-                    if (obj:IsA("Frame") or obj:IsA("ImageLabel")) and obj.Size.X.Offset > 10 then
-                        obj.Size = UDim2.new(0, 6, 0, 6)
-                    end
-                end
-            end
-        end
-    end)
+local aB,aP=false,false
+local function aA()
+if aB then aP=true return end
+aB=true
+repeat
+aP=false
+pc(function()
+local n=0
+for _,o in ip(CG:GetDescendants()) do
+hOb(o) aTO(o)
+n=n+1
+if n%400==0 then tw() end
 end
-
-local function disableNoSpread()
-    if noSpreadConn then noSpreadConn:Disconnect(); noSpreadConn = nil end
-end
-
--- ================= NO HIT COOLDOWN (FIXED) =================
--- Guarda a conexão pra poder desconectar
-local hitCooldownConn = nil
-
-local function enableNoHitCooldown()
-    if hitCooldownConn then hitCooldownConn:Disconnect(); hitCooldownConn = nil end
-    local h = getChar():FindFirstChildOfClass("Humanoid")
-    if not h then return end
-    -- Seta false imediatamente
-    h:SetAttribute("HitCooldown", false)
-    hitCooldownConn = h:GetAttributeChangedSignal("HitCooldown"):Connect(function()
-        h:SetAttribute("HitCooldown", false)
-    end)
-end
-
-local function disableNoHitCooldown()
-    if hitCooldownConn then hitCooldownConn:Disconnect(); hitCooldownConn = nil end
-end
-
--- ================= INF STORAGE (FIXED) =================
-local infStorageConns = {}
-
-local function enableInfStorage()
-    -- Limpa conexões anteriores
-    for _, c in ipairs(infStorageConns) do pcall(function() c:Disconnect() end) end
-    infStorageConns = {}
-
-    local function applyToChar(c)
-        if not c then return end
-        local h = c:FindFirstChildOfClass("Humanoid")
-        if not h then return end
-
-        -- Inventário infinito
-        h:SetAttribute("InventorySize", 9e9)
-
-        -- Reaplica se o servidor tentar mudar
-        local conn1 = h:GetAttributeChangedSignal("InventorySize"):Connect(function()
-            task.wait() -- deixa o servidor terminar
-            h:SetAttribute("InventorySize", 9e9)
-        end)
-        table.insert(infStorageConns, conn1)
-    end
-
-    local function zeroWeight(tool)
-        if not (tool and tool:IsA("Tool")) then return end
-        -- tenta múltiplas vezes pois o servidor pode reatribuir
-        for i = 1, 3 do
-            pcall(function() tool:SetAttribute("Weight", 0) end)
-            task.wait(0.05)
-        end
-        -- hook: se o servidor resetar o peso, zera de volta
-        local conn = tool:GetAttributeChangedSignal("Weight"):Connect(function()
-            if (tool:GetAttribute("Weight") or 0) ~= 0 then
-                pcall(function() tool:SetAttribute("Weight", 0) end)
-            end
-        end)
-        table.insert(infStorageConns, conn)
-    end
-
-    -- Aplica no char atual
-    local c = getChar()
-    applyToChar(c)
-
-    -- Zera peso dos itens já no backpack
-    for _, tool in pairs(plr.Backpack:GetChildren()) do
-        task.spawn(zeroWeight, tool)
-    end
-    -- Zera peso de itens equipados
-    for _, tool in pairs(c:GetChildren()) do
-        if tool:IsA("Tool") then task.spawn(zeroWeight, tool) end
-    end
-
-    -- Novos itens no backpack
-    local conn2 = plr.Backpack.ChildAdded:Connect(function(tool)
-        task.spawn(zeroWeight, tool)
-    end)
-    table.insert(infStorageConns, conn2)
-
-    -- Itens equipados (vão pro char)
-    local conn3 = c.ChildAdded:Connect(function(tool)
-        if tool:IsA("Tool") then task.spawn(zeroWeight, tool) end
-    end)
-    table.insert(infStorageConns, conn3)
-
-    -- Reaplica quando o char mudar (ex: virar juggernaut e voltar)
-    local conn4 = plr.CharacterAdded:Connect(function(newChar)
-        task.wait(1) -- espera itens carregarem
-        applyToChar(newChar)
-        for _, tool in pairs(plr.Backpack:GetChildren()) do
-            task.spawn(zeroWeight, tool)
-        end
-    end)
-    table.insert(infStorageConns, conn4)
-
-    -- Atualiza UI do peso pra mostrar "∞" (inf visual)
-    task.spawn(function()
-        task.wait(0.2)
-        local pg = plr.PlayerGui
-        -- procura qualquer label que mostre o peso atual
-        for _, obj in ipairs(pg:GetDescendants()) do
-            if obj:IsA("TextLabel") then
-                local t = obj.Text or ""
-                if t:lower():find("weight") or t:match("^%d+%.?%d*%s*/%s*%d") then
-                    obj.Text = t:gsub("%d+%.?%d*%s*/%s*%d+%.?%d*", "∞ / ∞")
-                end
-            end
-        end
-    end)
-end
-
--- ================= AUTO USE =================
-local autoUseConn = nil
-local autoUseCharConn = nil
-
-local function patchUseableCooldowns()
-    -- Zera v_u_12 (tabela de cooldowns)
-    for _, v in pairs(getgc(true)) do
-        if type(v) == "table" then
-            local b = rawget(v, "Bandage")
-            local a = rawget(v, "Adrenaline")
-            if type(b) == "table" and type(a) == "table" and rawget(b, "Cooldown") then
-                for _, data in pairs(v) do
-                    if type(data) == "table" and type(rawget(data, "Cooldown")) == "number" then
-                        rawset(data, "Cooldown", 0)
-                    end
-                end
-                break
-            end
-        end
-    end
-end
-
-local function enableAutoUse()
-    patchUseableCooldowns()
-
-    -- Heartbeat reseta instância ativa
-    autoUseConn = game:GetService("RunService").Heartbeat:Connect(function()
-        for _, v in pairs(getgc(true)) do
-            if type(v) == "table" then
-                if rawget(v, "swayEffect") == 1.5 and rawget(v, "Cooldown") == true then
-                    rawset(v, "Cooldown", false)
-                end
-            end
-        end
-    end)
-
-    -- Quando equipar item novo, repatch a v_u_12
-    local c = getChar()
-    autoUseCharConn = c.ChildAdded:Connect(function(child)
-        if child:IsA("Tool") then
-            task.wait(0.1) -- espera o módulo carregar
-            patchUseableCooldowns()
-        end
-    end)
-end
-
-local function disableAutoUse()
-    if autoUseConn then autoUseConn:Disconnect(); autoUseConn = nil end
-    if autoUseCharConn then autoUseCharConn:Disconnect(); autoUseCharConn = nil end
-
-    local origCooldowns = {
-        Bandage=1.25, Adrenaline=2.2, Medkit=0.7,
-        Briefcase=0.7, Vest=0.4, Tactical=0.4,
-        Hazmat=0.4, Barricade=0.6, Lock=0.7,
-    }
-    for _, v in pairs(getgc(true)) do
-        if type(v) == "table" then
-            local b = rawget(v, "Bandage")
-            local a = rawget(v, "Adrenaline")
-            if type(b) == "table" and type(a) == "table" then
-                for name, cd in pairs(origCooldowns) do
-                    local entry = rawget(v, name)
-                    if type(entry) == "table" then
-                        rawset(entry, "Cooldown", cd)
-                    end
-                end
-                break
-            end
-        end
-    end
-end
-
--- ================= NOCLIP DOORS =================
-local noclipDoorConn = nil
-local noclipHeartbeat = nil
-
-local function disableAllDoorCollision()
-    local map = workspace:FindFirstChild("Map")
-    if not map or not map:FindFirstChild("Doors") then return end
-    for _, door in pairs(map.Doors:GetChildren()) do
-        for _, part in pairs(door:GetDescendants()) do
-            if part:IsA("BasePart") and part.CanCollide then
-                pcall(function() part.CanCollide = false end)
-            end
-        end
-    end
-end
-
-local function enableNoclipDoors()
-    local map = workspace:FindFirstChild("Map")
-    if not map or not map:FindFirstChild("Doors") then return end
-
-    disableAllDoorCollision()
-
-    noclipDoorConn = map.Doors.ChildAdded:Connect(function(door)
-        task.wait(0.1)
-        for _, part in pairs(door:GetDescendants()) do
-            if part:IsA("BasePart") then
-                pcall(function() part.CanCollide = false end)
-            end
-        end
-    end)
-
-    -- Heartbeat garante que servidor não consiga resetar colisão
-    noclipHeartbeat = RunService.Heartbeat:Connect(disableAllDoorCollision)
-end
-
-local function disableNoclipDoors()
-    if noclipDoorConn then noclipDoorConn:Disconnect(); noclipDoorConn = nil end
-    if noclipHeartbeat then noclipHeartbeat:Disconnect(); noclipHeartbeat = nil end
-
-    local map = workspace:FindFirstChild("Map")
-    if not map or not map:FindFirstChild("Doors") then return end
-    for _, door in pairs(map.Doors:GetChildren()) do
-        for _, part in pairs(door:GetDescendants()) do
-            if part:IsA("BasePart") then
-                pcall(function() part.CanCollide = true end)
-            end
-        end
-    end
-end
-
--- ================= GUI =================
-local ScreenGui = Instance.new("ScreenGui", playerGui)
-ScreenGui.ResetOnSpawn = false
-
-local AimBtn = Instance.new("TextButton", ScreenGui)
-AimBtn.Size = UDim2.new(0,60,0,60); AimBtn.Position = UDim2.new(0.5,-30,0,20)
-AimBtn.BackgroundColor3 = Color3.fromRGB(10,10,15); AimBtn.Text = "🎯"
-AimBtn.TextSize = 26; AimBtn.TextColor3 = Color3.fromRGB(140,140,160)
-AimBtn.Font = Enum.Font.GothamBold; AimBtn.BorderSizePixel = 0
-AimBtn.Active = true; AimBtn.Draggable = true
-Instance.new("UICorner", AimBtn).CornerRadius = UDim.new(1,0)
-local strokeAim = Instance.new("UIStroke", AimBtn)
-strokeAim.Thickness = 2; strokeAim.Color = Color3.fromRGB(40,40,60)
-local aimGrad = Instance.new("UIGradient", AimBtn)
-aimGrad.Color = ColorSequence.new{
-    ColorSequenceKeypoint.new(0, Color3.fromRGB(25,25,35)),
-    ColorSequenceKeypoint.new(1, Color3.fromRGB(10,10,15)),
-}
-aimGrad.Rotation = 90
-
-local function updateAimBtn()
-    if aimActive then
-        AimBtn.BackgroundColor3 = Color3.fromRGB(60,40,100)
-        AimBtn.TextColor3 = Color3.fromRGB(200,180,255)
-        strokeAim.Color = Color3.fromRGB(120,60,220)
-        aimGrad.Color = ColorSequence.new{
-            ColorSequenceKeypoint.new(0, Color3.fromRGB(120,60,220)),
-            ColorSequenceKeypoint.new(1, Color3.fromRGB(60,100,220)),
-        }
-    else
-        AimBtn.BackgroundColor3 = Color3.fromRGB(10,10,15)
-        AimBtn.TextColor3 = Color3.fromRGB(140,140,160)
-        strokeAim.Color = Color3.fromRGB(40,40,60)
-        aimGrad.Color = ColorSequence.new{
-            ColorSequenceKeypoint.new(0, Color3.fromRGB(25,25,35)),
-            ColorSequenceKeypoint.new(1, Color3.fromRGB(10,10,15)),
-        }
-    end
-end
-
-AimBtn.MouseButton1Click:Connect(function()
-    aimActive = not aimActive
-    if aimActive then
-        aimTarget = findNearestEnemy()
-        if aimTarget then createAimESP(aimTarget) end
-    else
-    clearAimESP()  -- ← antes do nil
-    aimTarget = nil
-end
-    updateAimBtn()
 end)
-
-local ToggleBtn = Instance.new("TextButton", ScreenGui)
-ToggleBtn.Size = UDim2.new(0,110,0,32); ToggleBtn.Position = UDim2.new(0,16,0,60)
-ToggleBtn.Text = "⭐  MENU"; ToggleBtn.BackgroundColor3 = Color3.fromRGB(88,56,196)
-ToggleBtn.TextColor3 = Color3.fromRGB(255,255,255); ToggleBtn.Font = Enum.Font.GothamBold
-ToggleBtn.TextSize = 13; ToggleBtn.BorderSizePixel = 0
-Instance.new("UICorner", ToggleBtn).CornerRadius = UDim.new(0,8)
-local tGrad = Instance.new("UIGradient", ToggleBtn)
-tGrad.Color = ColorSequence.new{
-    ColorSequenceKeypoint.new(0, Color3.fromRGB(120,60,220)),
-    ColorSequenceKeypoint.new(1, Color3.fromRGB(60,100,220)),
-}
-tGrad.Rotation = 90
-
-local Main = Instance.new("Frame", ScreenGui)
-Main.Size = UDim2.new(0,220,0,300); Main.Position = UDim2.new(0,16,0,100)
-Main.BackgroundColor3 = Color3.fromRGB(14,14,22); Main.BorderSizePixel = 0; Main.Visible = false
-Instance.new("UICorner", Main).CornerRadius = UDim.new(0,12)
-local stroke = Instance.new("UIStroke", Main)
-stroke.Color = Color3.fromRGB(100,60,200); stroke.Thickness = 1.5
-
-local Header = Instance.new("Frame", Main)
-Header.Size = UDim2.new(1,0,0,32); Header.BackgroundColor3 = Color3.fromRGB(88,56,196)
-Header.BorderSizePixel = 0
-Instance.new("UICorner", Header).CornerRadius = UDim.new(0,12)
-local HeaderGrad = Instance.new("UIGradient", Header)
-HeaderGrad.Color = ColorSequence.new{
-    ColorSequenceKeypoint.new(0, Color3.fromRGB(120,60,220)),
-    ColorSequenceKeypoint.new(1, Color3.fromRGB(60,100,220)),
-}
-HeaderGrad.Rotation = 90
-local HeaderTitle = Instance.new("TextLabel", Header)
-HeaderTitle.Size = UDim2.new(1,0,1,0); HeaderTitle.BackgroundTransparency = 1
-HeaderTitle.Text = "⭐  SCRIPT HUB"; HeaderTitle.TextColor3 = Color3.fromRGB(255,255,255)
-HeaderTitle.Font = Enum.Font.GothamBold; HeaderTitle.TextSize = 14
-
-local Container = Instance.new("Frame", Main)
-Container.Size = UDim2.new(1,-16,1,-70);
-Container.Position = UDim2.new(0,8,0,64)
-Container.BackgroundTransparency = 1; Container.BorderSizePixel = 0
-
-local UIList = Instance.new("UIListLayout", Container)
-UIList.Padding = UDim.new(0,6); UIList.SortOrder = Enum.SortOrder.LayoutOrder
-UIList.HorizontalAlignment = Enum.HorizontalAlignment.Center
-
-ToggleBtn.MouseButton1Click:Connect(function() Main.Visible = not Main.Visible end)
-
--- ================= TABS =================
-local Tabs = {}
-local CurrentTab = nil
-
-local TabButtons = Instance.new("Frame", Main)
-TabButtons.Size = UDim2.new(1,0,0,28);
-TabButtons.Position = UDim2.new(0,0,0,32)
-TabButtons.BackgroundTransparency = 1
-
-local TabList = Instance.new("UIListLayout", TabButtons)
-TabList.FillDirection = Enum.FillDirection.Horizontal
-TabList.HorizontalAlignment = Enum.HorizontalAlignment.Center
-TabList.Padding = UDim.new(0,6)
-
-local function createTab(name)
-    local btn = Instance.new("TextButton", TabButtons)
-    btn.Size = UDim2.new(0.3,0,1,0)
-    btn.Text = name
-    btn.BackgroundColor3 = Color3.fromRGB(30,30,45)
-    btn.TextColor3 = Color3.fromRGB(200,200,220)
-    btn.Font = Enum.Font.GothamBold
-    btn.TextSize = 12
-    btn.BorderSizePixel = 0
-    Instance.new("UICorner", btn).CornerRadius = UDim.new(0,6)
-
-    local frame = Instance.new("Frame", Main)
-    frame.Size = Container.Size
-    frame.Position = Container.Position
-    frame.BackgroundTransparency = 1
-    frame.Visible = false
-
-    local layout = Instance.new("UIListLayout", frame)
-    layout.Padding = UDim.new(0,6)
-    layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-
-    Tabs[name] = frame
-
-    btn.MouseButton1Click:Connect(function()
-        for _, f in pairs(Tabs) do f.Visible = false end
-        frame.Visible = true
-        CurrentTab = frame
-    end)
-
-    return frame
+until not aP
+aB=false
+pc(rBb)
 end
-
--- cria abas
-local CombatTab = createTab("Combat")
-local VisualTab = createTab("Visual")
-local PlayerTab = createTab("Player")
-
--- abre primeira aba
-CombatTab.Visible = true
-CurrentTab = CombatTab
-
--- ================= ESP =================
-local function clearESP()
-    for _, item in pairs(workspace:GetDescendants()) do
-        if item.Name == "ESP_Folder" then item:Destroy() end
-    end
+CG.DescendantAdded:Connect(function(o) hOb(o) aTO(o) task.defer(aTO,o) end)
+sp(function()
+local n=0
+for _,o in ip(CG:GetDescendants()) do
+hOb(o)
+n=n+1
+if n%400==0 then tw() end
 end
-
-local function createESP(obj)
-    local toolType = obj:GetAttribute("ToolType")
-    if toolType and obj then
-        if obj:FindFirstChild("ESP_Folder") then return end
-        local folder = Instance.new("Folder"); folder.Name = "ESP_Folder"; folder.Parent = obj
-        local bgui = Instance.new("BillboardGui")
-        bgui.Size = UDim2.new(0,200,0,50)
-        bgui.MaxDistance = 2000  -- range aumentado
-        bgui.StudsOffset = Vector3.new(0,3,0)
-        bgui.AlwaysOnTop = true; bgui.Parent = folder; bgui.Adornee = obj
-        local text = Instance.new("TextLabel"); text.Size = UDim2.new(1,0,1,0)
-        text.BackgroundTransparency = 1; text.TextColor3 = Color3.fromRGB(255,80,80)
-        text.TextStrokeTransparency = 0; text.Font = Enum.Font.GothamBold; text.TextSize = 14
-        text.Text = obj.Name.." : "..tostring(toolType); text.Parent = bgui
-        local hl = Instance.new("Highlight"); hl.FillColor = Color3.fromRGB(255,80,80)
-        hl.OutlineTransparency = 1; hl.FillTransparency = 0.6; hl.Parent = folder; hl.Adornee = obj
-    end
+end)
+sp(function() while tw(4) do if next(sd) then aA() end end end)
+local mM,mL,mD={},{},true
+local function gM()
+if mD then
+mD=false
+local m,l={},{}
+for _,p in ip(PS:GetPlayers()) do
+local d=sd[p.UserId]
+if d then
+local e={d,p.UserId}
+m[p.Name:lower()]=e
+m[p.DisplayName:lower()]=e
+l[#l+1]={p.Name,e}
+l[#l+1]={p.DisplayName,e}
 end
-
-local playerESPConnections = {}
-
-local function getHPColor(hp, maxHp)
-    if hp <= 0 then
-        return Color3.fromRGB(10, 10, 10)        -- preto = morto
-    elseif hp > maxHp * 0.6 then
-        return Color3.fromRGB(80, 255, 120)       -- verde
-    elseif hp > maxHp * 0.3 then
-        return Color3.fromRGB(255, 200, 50)       -- laranja
-    else
-        return Color3.fromRGB(255, 80, 80)        -- vermelho
-    end
 end
-
-createPlayerESP = function(player)
-    if not player.Character then return end
-    if player.Character:FindFirstChild("PlayerESP_Folder") then return end
-    local folder = Instance.new("Folder"); folder.Name = "PlayerESP_Folder"; folder.Parent = player.Character
-
-    local bgui = Instance.new("BillboardGui")
-    bgui.Size = UDim2.new(0,200,0,50)
-    bgui.MaxDistance = 2000  -- range aumentado
-    bgui.StudsOffset = Vector3.new(0,3,0)
-    bgui.AlwaysOnTop = true; bgui.Parent = folder; bgui.Adornee = player.Character
-
-    local text = Instance.new("TextLabel"); text.Size = UDim2.new(1,0,1,0)
-    text.BackgroundTransparency = 1; text.TextStrokeTransparency = 0
-    text.Font = Enum.Font.GothamBold; text.TextSize = 14; text.Parent = bgui
-
-    local hl = Instance.new("Highlight")
-    hl.FillColor = Color3.fromRGB(80,255,120)
-    hl.OutlineTransparency = 1; hl.FillTransparency = 0.6
-    hl.Parent = folder; hl.Adornee = player.Character
-
-    local ph = player.Character:FindFirstChildOfClass("Humanoid")
-
-    local function updateESP()
-        if not (ph and text and text.Parent) then return end
-        local hp    = math.floor(ph.Health)
-        local maxHp = math.floor(ph.MaxHealth)
-        local col   = getHPColor(hp, maxHp)
-
-        -- Texto sem coração, só nome e vida
-        text.Text      = player.Name .. "  " .. hp .. "/" .. maxHp
-        text.TextColor3 = col
-
-        -- Corpo muda de cor junto
-        hl.FillColor = col
-    end
-
-    updateESP()
-
-    if ph then
-        local conn = ph.HealthChanged:Connect(updateESP)
-        playerESPConnections[player.UserId] = conn
-
-        -- Cor preta ao morrer
-        ph.Died:Connect(function()
-            if hl and hl.Parent then
-                hl.FillColor = Color3.fromRGB(10, 10, 10)
-            end
-            if text and text.Parent then
-                text.Text      = player.Name .. "  MORTO"
-                text.TextColor3 = Color3.fromRGB(10, 10, 10)
-            end
-        end)
-    end
+mM,mL=m,l
 end
-
-local function clearPlayerESP()
-    for uid, conn in pairs(playerESPConnections) do conn:Disconnect(); playerESPConnections[uid] = nil end
-    for _, esp in pairs(workspace:GetDescendants()) do
-        if esp.Name == "PlayerESP_Folder" then esp:Destroy() end
-    end
+return mM,mL
 end
-
--- Monitor que recria o Player ESP se sumir (conflito com limite de Highlights)
-RunService.Heartbeat:Connect(function()
-    if not playerESPActive then return end
-    for _, p in pairs(Players:GetPlayers()) do
-        if p ~= plr and p.Character then
-            -- Se não tem AimESP e não tem PlayerESP, recria
-            if not p.Character:FindFirstChild("AimESP_Folder")
-            and not p.Character:FindFirstChild("PlayerESP_Folder") then
-                createPlayerESP(p)
-            end
-        end
-    end
-end)
-
--- ================= NPC ESP =================
-local CollectionService = game:GetService("CollectionService")
-local npcESPConns = {}
-
-local function createNPCESP(npc, npcType)
-    if not npc:FindFirstChild("Humanoid") then return end
-    if npc:FindFirstChild("NPCESP_Folder") then return end
-
-    local folder = Instance.new("Folder")
-    folder.Name = "NPCESP_Folder"
-    folder.Parent = npc
-
-    local ph = npc:FindFirstChildOfClass("Humanoid")
-
-    -- Highlight (sempre visível)
-    local hl = Instance.new("Highlight")
-    hl.FillTransparency = 1
-    hl.OutlineTransparency = 0
-    hl.Parent = folder
-    hl.Adornee = npc
-
-    local espColor = Color3.fromRGB(200, 200, 200)
-
-    if npcType == "Janitor" then
-        espColor = Color3.fromRGB(0, 210, 255)
-    elseif npcType == "Crawler" then
-        espColor = Color3.fromRGB(0, 173, 111)
-    elseif npcType == "Zombie" then
-        espColor = Color3.fromRGB(76, 154, 42)
-    elseif npcType == "Brute" then
-        espColor = Color3.fromRGB(3, 119, 54)
-    elseif npcType == "Warden" then
-        espColor = Color3.fromRGB(30, 56, 33)
-    end
-
-    hl.OutlineColor = espColor
-
-    if npcType == "Mercenary" or npcType == "Alpha" then
-        local function updateMercColor()
-            local gunColors = {
-                ["L106"]   = Color3.fromRGB(220, 220, 220),
-                ["AS-VAL"] = Color3.fromRGB(220, 220, 220),
-                ["AK-74M"] = Color3.fromRGB(150, 150, 150),
-                ["M4A1"]   = Color3.fromRGB(150, 150, 150),
-                ["M27"]    = Color3.fromRGB(80, 80, 80),
-                ["CS5"]    = Color3.fromRGB(80, 80, 80),
-            }
-            for gunName, color in pairs(gunColors) do
-                if npc:FindFirstChild(gunName) then
-                    hl.OutlineColor = color
-                    espColor = color
-                    return
-                end
-            end
-            hl.OutlineColor = Color3.fromRGB(200, 200, 200)
-            espColor = Color3.fromRGB(200, 200, 200)
-        end
-        updateMercColor()
-        local conn = npc.ChildAdded:Connect(updateMercColor)
-        table.insert(npcESPConns, conn)
-    end
-
-    -- Busca rootPart com fallbacks
-    local rootPart = npc:FindFirstChild("HumanoidRootPart")
-                  or npc:FindFirstChild("Torso")
-                  or npc.PrimaryPart
-    if not rootPart then
-        for _, v in pairs(npc:GetDescendants()) do
-            if v:IsA("BasePart") then
-                rootPart = v
-                break
-            end
-        end
-    end
-    if not rootPart then return end
-
-    -- BillboardGui da barrinha (só aparece a 75 studs)
-    local bgui = Instance.new("BillboardGui")
-    bgui.Size = UDim2.new(0, 55, 0, 16)
-    bgui.MaxDistance = 75            -- barrinha só a 75 studs
-    bgui.StudsOffset = Vector3.new(0, 2.8, 0)
-    bgui.AlwaysOnTop = true
-    bgui.LightInfluence = 0
-    bgui.Adornee = rootPart
-    bgui.Parent = folder
-
-    -- Nome do NPC
-    local nameLabel = Instance.new("TextLabel")
-    nameLabel.Size = UDim2.new(1, 0, 0, 8)
-    nameLabel.Position = UDim2.new(0, 0, 0, 0)
-    nameLabel.BackgroundTransparency = 1
-    nameLabel.Text = npcType
-    nameLabel.TextColor3 = espColor
-    nameLabel.Font = Enum.Font.GothamBold
-    nameLabel.TextSize = 7
-    nameLabel.TextStrokeTransparency = 0.4
-    nameLabel.Parent = bgui
-
-    -- Fundo da barra
-    local barBg = Instance.new("Frame")
-    barBg.Size = UDim2.new(1, 0, 0, 5)
-    barBg.Position = UDim2.new(0, 0, 0, 10)
-    barBg.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-    barBg.BorderSizePixel = 0
-    barBg.Parent = bgui
-
-    -- Barra de vida
-    local bar = Instance.new("Frame")
-    bar.Size = UDim2.new(1, 0, 1, 0)
-    bar.Position = UDim2.new(0, 0, 0, 0)
-    bar.BackgroundColor3 = Color3.fromRGB(80, 255, 120)
-    bar.BorderSizePixel = 0
-    bar.Parent = barBg
-
-    -- Brilho sutil
-    local grad = Instance.new("UIGradient", bar)
-    grad.Transparency = NumberSequence.new{
-        NumberSequenceKeypoint.new(0, 0.5),
-        NumberSequenceKeypoint.new(1, 0.9),
-    }
-    grad.Rotation = 90
-
-    -- HP texto
-    local hpText = Instance.new("TextLabel")
-    hpText.Size = UDim2.new(1, 0, 1, 0)
-    hpText.BackgroundTransparency = 1
-    hpText.Font = Enum.Font.GothamBold
-    hpText.TextSize = 5
-    hpText.TextColor3 = Color3.fromRGB(255, 255, 255)
-    hpText.TextStrokeTransparency = 0.3
-    hpText.Parent = barBg
-
-    local function updateBar()
-        if not (ph and ph.Parent) then return end
-        local hp    = ph.Health
-        local maxHp = ph.MaxHealth
-        if maxHp <= 0 then return end
-        local pct = math.clamp(hp / maxHp, 0, 1)
-
-        bar.Size = UDim2.new(pct, 0, 1, 0)
-        hpText.Text = math.floor(hp) .. "/" .. math.floor(maxHp)
-
-        local cor
-        if pct > 0.5 then
-            cor = Color3.fromRGB(80, 255, 120)
-        elseif pct > 0.25 then
-            cor = Color3.fromRGB(255, 200, 50)
-        else
-            cor = Color3.fromRGB(255, 60, 60)
-        end
-
-        bar.BackgroundColor3 = cor
-        nameLabel.TextColor3 = cor
-    end
-
-    updateBar()
-
-    if ph then
-        local conn = ph.HealthChanged:Connect(updateBar)
-        table.insert(npcESPConns, conn)
-
-        ph.Died:Connect(function()
-            task.wait(0.1)
-            if folder and folder.Parent then folder:Destroy() end
-        end)
-    end
-
-    -- Limpa se o NPC for destruído de outras formas
-    folder.AncestryChanged:Connect(function()
-        if not folder.Parent then
-            if hl and hl.Parent then hl:Destroy() end
-            if bgui and bgui.Parent then bgui:Destroy() end
-        end
-    end)
+local function gSG()
+local g=LP:FindFirstChild("PlayerGui")
+return g and g:FindFirstChild("ScreenGui")
 end
-
-local function enableNPCESP()
-    local npcTypes = {"Zombie", "Brute", "Crawler", "Warden", "Mercenary", "Alpha", "Janitor"}
-    for _, npcType in ipairs(npcTypes) do
-        for _, npc in ipairs(CollectionService:GetTagged(npcType)) do
-            task.spawn(createNPCESP, npc, npcType)
-        end
-        local conn = CollectionService:GetInstanceAddedSignal(npcType):Connect(function(npc)
-            task.wait(0.1)
-            createNPCESP(npc, npcType)
-        end)
-        table.insert(npcESPConns, conn)
-    end
+local function gPNF()
+local s=gSG()
+return s and ff(s,"PlayerNamesFrame")
 end
-
-local function disableNPCESP()
-    for _, c in ipairs(npcESPConns) do
-        pcall(function() c:Disconnect() end)
-    end
-    npcESPConns = {}
-    for _, esp in pairs(workspace:GetDescendants()) do
-        if esp.Name == "NPCESP_Folder" then esp:Destroy() end
-    end
+local ap=false
+local function aL(o)
+if ap then return end
+local t=o.Text
+if t=="" then return end
+local m,l=gM()
+if not next(m) then return end
+ap=true
+pc(function()
+local n=t:lower():gsub("^%s+",""):gsub("%s+$",""):gsub("^@","")
+local e=m[n]
+if e then
+if o.Text~=e[1].fakeName then
+no[o]={t=t,uid=e[2]}
+o.Text=e[1].fakeName
 end
-
--- ================= UI HELPERS =================
-local function createToggle(parent, labelText, callback, layoutOrder)
-    local btn = Instance.new("TextButton", parent)
-    btn.Size = UDim2.new(1,0,0,34); btn.BackgroundColor3 = Color3.fromRGB(24,24,36)
-    btn.Text = ""; btn.BorderSizePixel = 0; btn.LayoutOrder = layoutOrder or 0
-    Instance.new("UICorner", btn).CornerRadius = UDim.new(0,8)
-    local btnStroke = Instance.new("UIStroke", btn)
-    btnStroke.Color = Color3.fromRGB(60,60,90); btnStroke.Thickness = 1
-    local indicator = Instance.new("Frame", btn)
-    indicator.Size = UDim2.new(0,4,0.7,0); indicator.Position = UDim2.new(0,6,0.15,0)
-    indicator.BackgroundColor3 = Color3.fromRGB(80,80,110); indicator.BorderSizePixel = 0
-    Instance.new("UICorner", indicator).CornerRadius = UDim.new(1,0)
-    local label = Instance.new("TextLabel", btn)
-    label.Size = UDim2.new(0.7,0,1,0); label.Position = UDim2.new(0,18,0,0)
-    label.BackgroundTransparency = 1; label.Text = labelText
-    label.TextColor3 = Color3.fromRGB(200,200,220); label.Font = Enum.Font.GothamBold
-    label.TextSize = 12; label.TextXAlignment = Enum.TextXAlignment.Left
-    local badge = Instance.new("TextLabel", btn)
-    badge.Size = UDim2.new(0,36,0,20); badge.Position = UDim2.new(1,-42,0.5,-10)
-    badge.BackgroundColor3 = Color3.fromRGB(60,40,100); badge.TextColor3 = Color3.fromRGB(180,130,255)
-    badge.Font = Enum.Font.GothamBold; badge.TextSize = 10; badge.Text = "OFF"
-    badge.BorderSizePixel = 0
-    Instance.new("UICorner", badge).CornerRadius = UDim.new(0,6)
-    local state = false
-    btn.MouseButton1Click:Connect(function()
-        state = not state
-        if state then
-            badge.Text = "ON"; badge.BackgroundColor3 = Color3.fromRGB(40,100,60)
-            badge.TextColor3 = Color3.fromRGB(80,255,120)
-            indicator.BackgroundColor3 = Color3.fromRGB(80,255,120)
-            btnStroke.Color = Color3.fromRGB(80,255,120)
-        else
-            badge.Text = "OFF"; badge.BackgroundColor3 = Color3.fromRGB(60,40,100)
-            badge.TextColor3 = Color3.fromRGB(180,130,255)
-            indicator.BackgroundColor3 = Color3.fromRGB(80,80,110)
-            btnStroke.Color = Color3.fromRGB(60,60,90)
-        end
-        callback(state)
-    end)
+elseif o.Name=="NameLabel" then
+for _,x in ip(l) do
+if x[1]~="" and t:find(x[1],1,true) then
+no[o]={t=t,uid=x[2][2]}
+o.Text=(t:gsub(esc(x[1]),x[2][1].fakeName))
+break
 end
-
-local function createButton(parent, labelText, callback, layoutOrder)
-    local btn = Instance.new("TextButton", parent)
-    btn.Size = UDim2.new(1,0,0,34); btn.BackgroundColor3 = Color3.fromRGB(70,40,160)
-    btn.TextColor3 = Color3.fromRGB(255,255,255); btn.Font = Enum.Font.GothamBold
-    btn.TextSize = 12; btn.Text = "⚡  "..labelText
-    btn.BorderSizePixel = 0; btn.LayoutOrder = layoutOrder or 0
-    Instance.new("UICorner", btn).CornerRadius = UDim.new(0,8)
-    local grad = Instance.new("UIGradient", btn)
-    grad.Color = ColorSequence.new{
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(100,50,200)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(60,80,200)),
-    }
-    grad.Rotation = 90
-    btn.MouseButton1Click:Connect(callback)
 end
-
--- ================= TOGGLES =================
-local itemESPActive = false
-
-createToggle(VisualTab, "Item ESP", function(state)
-    itemESPActive = state
-    if state then
-        -- só filhos diretos do workspace (itens no chão)
-        for _, item in pairs(workspace:GetChildren()) do
-            createESP(item)
-        end
-    else
-        clearESP()
-    end
+end
 end)
-
--- só monitora filhos DIRETOS do workspace (não dentro de personagens)
-workspace.ChildAdded:Connect(function(obj)
-    if itemESPActive then
-        task.wait(0.1) -- espera atributos carregarem
-        createESP(obj)
-    end
+ap=false
+end
+local tH=setmetatable({},{__mode="k"})
+local function hT(o)
+if tH[o] then return end
+tH[o]=true
+GPC(o,"Text",function()
+if next(sd) then aL(o) end
 end)
-
--- remove ESP quando item é pego (sai do workspace)
-workspace.ChildRemoved:Connect(function(obj)
-    local folder = obj:FindFirstChild("ESP_Folder")
-    if folder then folder:Destroy() end
+end
+local sbc
+local function fSB(s)
+if sbc and sbc.Parent and sbc:IsDescendantOf(s) then return sbc end
+local rb=ff(s,"RoundBar")
+local sb=(rb and ff(rb,"StatusBars")) or ff(s,"StatusBars") or ff(s,"StatusBars",true)
+sbc=sb
+return sb
+end
+local function tR(s)
+local r={}
+local sb=fSB(s)
+if sb then for _,c in ip(sb:GetChildren()) do if c.Name:find("^SurvivorCell") then r[#r+1]=c end end end
+local rb=ff(s,"RoundBar")
+local ri=rb and ff(rb,"RoundInfo")
+local bc=ri and ff(ri,"BeastCell")
+if bc then r[#r+1]=bc end
+local sf=ff(s,"SpectatorFrame")
+if sf then r[#r+1]=sf end
+local gr=ff(s,"GameResultsFrame")
+if gr then r[#r+1]=gr end
+return r
+end
+local function sT()
+local s=gSG()
+if not s then return end
+for _,root in ip(tR(s)) do
+for _,o in ip(root:GetDescendants()) do
+if o:IsA("TextLabel") then
+hT(o)
+if next(sd) then aL(o) end
+end
+end
+end
+end
+local function iTL(o,s)
+local p=o.Parent
+while p and p~=s do
+local n=p.Name
+if n=="BeastCell" or n=="SpectatorFrame" or n=="GameResultsFrame" or n:find("^SurvivorCell") then return true end
+p=p.Parent
+end
+return false
+end
+local bSG,sgC
+local function bnSG()
+local s=gSG()
+if s==bSG then return end
+if sgC then sgC:Disconnect() sgC=nil end
+bSG=s
+sbc=nil
+if not s then return end
+sgC=s.DescendantAdded:Connect(function(o)
+if o:IsA("TextLabel") and iTL(o,s) then
+hT(o)
+if next(sd) then aL(o) end
+end
 end)
-
-createToggle(VisualTab, "Player ESP", function(state)
-    playerESPActive = state
-    if state then
-        for _, p in pairs(Players:GetPlayers()) do
-            if p ~= plr and p.Character then
-                -- Não cria em quem tem aim ESP
-                if not p.Character:FindFirstChild("AimESP_Folder") then
-                    createPlayerESP(p)
-                end
-            end
-        end
-    else
-        -- Ao desativar, limpa player ESP mas preserva aim ESP
-        clearPlayerESP()
-    end
+sT()
+end
+local function rsT(uid,fake)
+for o,i in pr(no) do
+if i.uid==uid then
+if o.Parent and (not fake or o.Text==fake) then pc(function() o.Text=i.t end) end
+no[o]=nil
+end
+end
+end
+local PNF,bPNF=nil,nil
+local pC={}
+local ov=setmetatable({},{__mode="k"})
+local go=setmetatable({},{__mode="k"})
+local pd=setmetatable({},{__mode="k"})
+local nF=setmetatable({},{__mode="k"})
+local fH=setmetatable({},{__mode="k"})
+local lH=setmetatable({},{__mode="k"})
+local function isPF(f) return f:IsA("GuiObject") and f.Name:find("PlayerFrame$")~=nil end
+local function lvO(f)
+local e=fi[f.Name]
+if e then return tonumber(e.lv) or 0 end
+local l=ff(f,"LevelLabel")
+if l and l:IsA("TextLabel") then
+local s=tostring(l.Text):gsub("[%s,%.]","")
+local n=tonumber(s:match("%d+"))
+if n then return n end
+end
+return nil
+end
+local function sL()
+local pnf=PNF
+if not pnf or not pnf.Parent then return end
+if not (cf.sortLevel or next(fd)) then return end
+local all,lv={},{}
+for _,f in ip(pnf:GetChildren()) do
+if isPF(f) then all[#all+1]=f lv[f]=lvO(f) or -1 end
+end
+table.sort(all,function(a,b)
+local x,y=lv[a],lv[b]
+if x~=y then return x>y end
+local ga,gb=go[a] or a.LayoutOrder,go[b] or b.LayoutOrder
+if ga~=gb then return ga<gb end
+return a.Name<b.Name
 end)
-
-createToggle(VisualTab, "NPC ESP", function(state)
-    if state then enableNPCESP() else disableNPCESP() end
+for i,f in ip(all) do
+local v=i*10
+if f.LayoutOrder~=v then ov[f]=v f.LayoutOrder=v end
+end
+local ul=ffc(pnf,"UIListLayout")
+if ul and ul.SortOrder~=Enum.SortOrder.LayoutOrder then ul.SortOrder=Enum.SortOrder.LayoutOrder end
+end
+local function cPd(f)
+if not nF[f] or not isPF(f) then return end
+local known=lvO(f)~=nil
+local p=pd[f]
+if not known then
+if not p then pd[f]={vis=f.Visible,t=tick()} f.Visible=false end
+else
+nF[f]=nil
+if p then
+pd[f]=nil
+if p.vis then f.Visible=true end
+end
+end
+end
+local function eF(f)
+local e=fi[f.Name]
+if not e then return end
+local nl,ll,il=ff(f,"NameLabel"),ff(f,"LevelLabel"),ff(f,"IconLabel")
+local o=e.orig
+if nl and nl:IsA("TextLabel") then
+if o.n==nil then o.n=nl.Text end
+if nl.Text~=e.name then nl.Text=e.name end
+end
+if ll and ll:IsA("TextLabel") then
+if o.l==nil then o.l=ll.Text end
+if ll.Text~=e.lv then ll.Text=e.lv end
+end
+if il and (il:IsA("ImageLabel") or il:IsA("ImageButton")) then
+if o.i==nil then o.i=il.Image end
+local img=e.vip and "rbxassetid://1188562340" or ""
+if il.Image~=img then il.Image=img end
+end
+end
+local function oL(f,o)
+if not isPF(f) then return end
+local e=fi[f.Name]
+if e then
+local og=e.orig
+if o.Name=="NameLabel" then
+if o.Text~=e.name then og.n=o.Text o.Text=e.name end
+elseif o.Name=="LevelLabel" then
+if o.Text~=e.lv then og.l=o.Text o.Text=e.lv end
+elseif o.Name=="IconLabel" then
+local img=e.vip and "rbxassetid://1188562340" or ""
+if o.Image~=img then og.i=o.Image o.Image=img end
+end
+end
+if o.Name=="LevelLabel" then cPd(f) sL() end
+end
+local function hLb(f,o)
+if lH[o] then return end
+local nm=o.Name
+if nm=="NameLabel" or nm=="LevelLabel" then
+if not o:IsA("TextLabel") then return end
+lH[o]=true
+GPC(o,"Text",function() oL(f,o) end)
+elseif nm=="IconLabel" then
+if not (o:IsA("ImageLabel") or o:IsA("ImageButton")) then return end
+lH[o]=true
+GPC(o,"Image",function() oL(f,o) end)
+end
+end
+local function hF(f,isNew)
+if fH[f] then return end
+fH[f]=true
+go[f]=f.LayoutOrder
+if isNew then nF[f]=true end
+GPC(f,"LayoutOrder",function()
+if f.LayoutOrder==ov[f] then return end
+go[f]=f.LayoutOrder
+sL()
 end)
-
-createButton(VisualTab, "Visible Landmines", function()
-    local mineField = workspace:FindFirstChild("Minefield")
-    if mineField then
-        for _, part in pairs(mineField:GetChildren()) do
-            if part.Name == "Landmine" then part.Transparency = 0 end
-        end
-    end
+GPC(f,"Visible",function()
+local p=pd[f]
+if p and f.Visible then p.vis=true f.Visible=false end
 end)
-
-createToggle(CombatTab, "No Recoil", function(state)
-    if state then enableNoRecoil() else disableNoRecoil() end
+GPC(f,"Name",function()
+if isPF(f) then eF(f) cPd(f) sL() end
 end)
-
-createToggle(CombatTab, "No Spread", function(state)
-    if state then enableNoSpread() else disableNoSpread() end
+for _,d in ip(f:GetDescendants()) do hLb(f,d) end
+f.DescendantAdded:Connect(function(d)
+hLb(f,d)
+if isPF(f) then
+eF(f)
+if d.Name=="LevelLabel" then cPd(f) sL() end
+end
 end)
-
-createToggle(CombatTab, "No Hit Cooldown", function(state)
-    if state then enableNoHitCooldown() else disableNoHitCooldown() end
+if isPF(f) then eF(f) cPd(f) end
+sL()
+end
+local function bP()
+local p=gPNF()
+if p==bPNF then return end
+for _,c in ip(pC) do c:Disconnect() end
+pC={}
+bPNF=p
+PNF=p
+if not p then return end
+pC[1]=p.ChildAdded:Connect(function(c)
+if c:IsA("GuiObject") then hF(c,true) end
 end)
-
-createButton(PlayerTab, "Inf Stamina", function()
-    hum:SetAttribute("MaxStamina", math.huge)
-    hum:SetAttribute("Stamina", math.huge)
+for _,c in ip(p:GetChildren()) do
+if c:IsA("GuiObject") then hF(c,false) end
+end
+sL()
+end
+local function aFN(plr)
+bP()
+local p=PNF
+if not p then return end
+local f=ff(p,plr.Name.."PlayerFrame")
+if f then hF(f,false) eF(f) end
+sL()
+end
+local function rFTF(plr)
+local key=plr.Name.."PlayerFrame"
+local e=fd[plr.UserId]
+fd[plr.UserId]=nil
+fi[key]=nil
+local p=gPNF()
+if p and e and e.orig then
+local f=ff(p,key)
+if f then
+local nl,ll,il=ff(f,"NameLabel"),ff(f,"LevelLabel"),ff(f,"IconLabel")
+if nl and e.orig.n~=nil then nl.Text=e.orig.n end
+if ll and e.orig.l~=nil then ll.Text=e.orig.l end
+if il and e.orig.i~=nil then il.Image=e.orig.i end
+end
+end
+sL()
+end
+sp(function()
+while true do
+pc(function()
+bnSG()
+bP()
+sL()
+local now=tick()
+for f,p in pr(pd) do
+if now-p.t>1.5 then
+pd[f]=nil nF[f]=nil
+if p.vis then f.Visible=true end
+end
+end
+if next(sd) then mD=true sT() end
 end)
-
-createButton(PlayerTab, "Inf Storage", function()
-    enableInfStorage()
+tw(.25)
+end
 end)
-
-createToggle(PlayerTab, "Auto Use", function(state)
-    if state then enableAutoUse() else disableAutoUse() end
+local SG=N("ScreenGui",{Name="IdentityCloneUI",ResetOnSpawn=false,ZIndexBehavior=Enum.ZIndexBehavior.Sibling},CG)
+local sH,hG,hLp=false,{},nil
+local nst=setmetatable({},{__mode="k"})
+local function gHU()
+local ok,h=pc(function() return gethui and gethui() end)
+return ok and typeof(h)=="Instance" and h or nil
+end
+local function hP(g)
+if g:IsA("ScreenGui") then return "Enabled" end
+if g:IsA("GuiObject") then return "Visible" end
+end
+sp(function()
+local pg=LP:WaitForChild("PlayerGui",10)
+if not pg then return end
+pg.DescendantAdded:Connect(function(d)
+task.defer(function()
+if eo[d] and d:IsA("GuiObject") and not d:IsDescendantOf(SG) then
+local p=d.Parent
+if p and not eo[p] and not p:IsA("PlayerGui") then nst[d]=true end
+end
 end)
-
-createToggle(PlayerTab, "No Fall Damage", function(state)
-    local fall = getChar():FindFirstChild("FallDamage")
-    if fall then fall.Enabled = not state end
 end)
-
-createToggle(PlayerTab, "Noclip Doors", function(state)
-    if state then enableNoclipDoors() else disableNoclipDoors() end
 end)
+local function shH(g,mode)
+if g==SG or kg[g.Name] then return false end
+if hx[g.Name] then return true end
+if mode=="player" then return eo[g]==true end
+if irn(g.Name) then return false end
+return mode=="core" or mode=="hui"
+end
+local function hOj(g,prop) hG[g]={prop=prop,value=g[prop]} g[prop]=false end
+local function swR(root,mode)
+if not root then return end
+for _,g in ip(root:GetChildren()) do
+if hG[g]==nil then
+local prop=hP(g)
+if prop and shH(g,mode) then hOj(g,prop) end
+end
+end
+end
+local function swH()
+local hui=gHU()
+swR(CG,"core")
+if hui and hui~=CG then swR(hui,"hui") end
+swR(LP:FindFirstChild("PlayerGui"),"player")
+for d in pr(nst) do
+if d.Parent and hG[d]==nil and not kg[d.Name] then hOj(d,"Visible") end
+end
+for g,i in pr(hG) do
+if g.Parent then
+local ok,cur=pc(function() return g[i.prop] end)
+if ok and cur then pc(function() g[i.prop]=false end) end
+end
+end
+end
+local function setH(state)
+if state==sH then return end
+sH=state
+if state then
+swH()
+SG.Enabled=false
+hLp=sp(function() while sH do pc(swH) tw(.15) end end)
+else
+if hLp then pc(task.cancel,hLp) hLp=nil end
+for g,i in pr(hG) do
+if g and g.Parent then pc(function() g[i.prop]=i.value end) end
+end
+hG={}
+SG.Enabled=true
+end
+end
+UIS.InputBegan:Connect(function(i)
+if i.KeyCode==HK and not UIS:GetFocusedTextBox() then setH(not sH) end
+end)
+local glw={}
+local function aGB(fr)
+glw[#glw+1]={fr,aS(fr,C.accent,1.5)}
+end
+sp(function()
+local t=0
+while true do
+t=t+tw(.05)
+local v=(math.sin(t*2)+1)/2
+local col=C.accent:Lerp(C.glow,v)
+local th=1.2+v*1.2
+for i=#glw,1,-1 do
+local g=glw[i]
+if g[1].Parent then g[2].Color=col g[2].Thickness=th else table.remove(glw,i) end
+end
+end
+end)
+local MN=F(SG,{Size=U(0,0,0,0),Position=U(.5,0,.5,0),BackgroundColor3=C.bg,Active=true,Draggable=true,AnchorPoint=V2(.5,.5),BackgroundTransparency=1},12)
+aGB(MN)
+tween(MN,{Size=U(0,490,0,470),BackgroundTransparency=0},.5,Enum.EasingStyle.Back)
+local Hd=F(MN,{Size=U(1,0,0,48),BackgroundColor3=C.header,ZIndex=2},12)
+F(Hd,{Size=U(1,0,0,12),Position=U(0,0,1,-12),BackgroundColor3=C.header,ZIndex=2})
+F(Hd,{Size=U(1,0,0,2),Position=U(0,0,1,-2),BackgroundColor3=C.accent,ZIndex=3})
+local Dt=F(Hd,{Size=U(0,10,0,10),Position=U(0,14,.5,-5),BackgroundColor3=C.accent,ZIndex=3},5)
+sp(function()
+while Dt.Parent do
+tween(Dt,{BackgroundColor3=C.glow},.6) tw(.6)
+tween(Dt,{BackgroundColor3=C.accent2},.6) tw(.6)
+end
+end)
+L(Hd,{Size=U(.6,0,0,22),Position=U(0,32,0,6),Text="Full Identify",TextColor3=C.accent,Font=GB,TextSize=16,ZIndex=3})
+L(Hd,{Size=U(.6,0,0,14),Position=U(0,32,0,28),Text="nome · skin · nametag · FTF · VD  //  client only",TextColor3=C.subtext,TextSize=10,ZIndex=3})
+local bCf=B(Hd,{Size=U(0,32,0,32),Position=U(1,-72,.5,-16),Text="⚙",BackgroundColor3=C.card,TextColor3=C.accent,TextSize=17,ZIndex=3})
+aS(bCf,C.border,1)
+bCf.MouseEnter:Connect(function() tween(bCf,{BackgroundColor3=C.btnGreen,TextColor3=C.black},.15) end)
+bCf.MouseLeave:Connect(function() tween(bCf,{BackgroundColor3=C.card,TextColor3=C.accent},.15) end)
+local bCl=B(Hd,{Size=U(0,32,0,32),Position=U(1,-36,.5,-16),Text="X",BackgroundColor3=C.btnRed,TextSize=20,ZIndex=3})
+bCl.MouseEnter:Connect(function() tween(bCl,{BackgroundColor3=R(255,60,60),Size=U(0,36,0,36),Position=U(1,-38,.5,-18)},.12) end)
+bCl.MouseLeave:Connect(function() tween(bCl,{BackgroundColor3=C.btnRed,Size=U(0,32,0,32),Position=U(1,-36,.5,-16)},.12) end)
+bCl.MouseButton1Click:Connect(function()
+tween(MN,{Position=U(1.2,0,.5,0),BackgroundTransparency=1},.35,Enum.EasingStyle.Back,Enum.EasingDirection.In)
+if cp then tween(cp,{BackgroundTransparency=1},.35) end
+tw(.38)
+setH(false)
+SG:Destroy()
+end)
+local sFr=F(MN,{Size=U(1,-16,0,32),Position=U(0,8,0,54)},7,C.border2)
+L(sFr,{Size=U(0,28,1,0),Text="🔍",TextSize=13,TextColor3=C.subtext,TextXAlignment=Enum.TextXAlignment.Center})
+local sBx=N("TextBox",{Size=U(1,-36,1,0),Position=U(0,28,0,0),BackgroundTransparency=1,Text="",PlaceholderText="Pesquisar jogador...",PlaceholderColor3=C.subtext,TextColor3=C.text,Font=GM,TextSize=12,ClearTextOnFocus=false,BorderSizePixel=0,TextXAlignment=XL},sFr)
+focusFx(sBx,sFr)
+local Ls=N("ScrollingFrame",{Position=U(0,8,0,94),Size=U(1,-16,1,-98),BackgroundTransparency=1,ScrollBarThickness=4,ScrollBarImageColor3=C.accent,CanvasSize=U(0,0,0,0),BorderSizePixel=0},MN)
+local Ly=N("UIListLayout",{Padding=UD(0,8),SortOrder=Enum.SortOrder.LayoutOrder},Ls)
+local function fC() Ls.CanvasSize=U(0,0,0,Ly.AbsoluteContentSize.Y+8) end
+GPC(sBx,"Text",function()
+local q=sBx.Text:lower():gsub("%s+","")
+for _,row in ip(Ls:GetChildren()) do
+if row:IsA("Frame") and row.Name:find("^row_") then
+local info=ff(row,"PlayerInfo")
+if info then row.Visible=(q=="" or info.Text:lower():find(q,1,true))and true or false end
+end
+end
+fC()
+end)
+local function gCTP()
+local p,s,sc=MN.AbsolutePosition,MN.AbsoluteSize,SG.AbsoluteSize
+return U((p.X+s.X+8)/sc.X,0,(p.Y+s.Y/2)/sc.Y,0)
+end
+local function sCF() if cl then cl:Disconnect() cl=nil end end
+local function stCF()
+if cl then return end
+cl=RS.RenderStepped:Connect(function()
+if cp and cp.Parent then cp.Position=gCTP() end
+end)
+end
+local function mT(par,y,icon,txt,init,onChange)
+local row=F(par,{Size=U(1,-16,0,40),Position=U(0,8,0,y),ZIndex=12},7,C.border2)
+L(row,{Size=U(1,-80,1,0),Position=U(0,12,0,0),Text=icon.."  "..txt,Font=GB,TextSize=12,ZIndex=13})
+local state=init
+local b=B(row,{Size=U(0,56,0,26),Position=U(1,-64,.5,-13),Text=state and "SIM" or "NÃO",BackgroundColor3=state and C.green or C.red,TextColor3=C.black,ZIndex=13},5)
+b.MouseButton1Click:Connect(function()
+state=not state
+tween(b,{BackgroundColor3=state and C.green or C.red,Size=U(0,60,0,28)},.1)
+tw(.1)
+tween(b,{Size=U(0,56,0,26)},.1)
+b.Text=state and "SIM" or "NÃO"
+onChange(state)
+end)
+end
+local function cCf()
+if not cp then return end
+sCF()
+tween(cp,{BackgroundTransparency=1,Position=gCTP()},.3,Enum.EasingStyle.Quart,Enum.EasingDirection.In)
+tw(.32)
+if cp then cp:Destroy() end
+cp=nil
+end
+local function rA() for _,p in ip(PS:GetPlayers()) do rNT(p) end end
+local function oCf()
+if cp then cCf() return end
+cp=F(SG,{Size=U(0,270,0,444),AnchorPoint=V2(0,.5),Position=gCTP(),BackgroundColor3=C.bg,BackgroundTransparency=1,Active=true,ZIndex=10},12)
+aGB(cp)
+tween(cp,{BackgroundTransparency=0},.35)
+stCF()
+local h=F(cp,{Size=U(1,0,0,42),BackgroundColor3=C.header,ZIndex=11},12)
+F(h,{Size=U(1,0,0,12),Position=U(0,0,1,-12),BackgroundColor3=C.header,ZIndex=11})
+F(h,{Size=U(1,0,0,2),Position=U(0,0,1,-2),BackgroundColor3=C.accent,ZIndex=12})
+L(h,{Size=U(1,-44,1,0),Position=U(0,12,0,0),Text="⚙  Configurações",TextColor3=C.accent,Font=GB,TextSize=13,ZIndex=12})
+B(h,{Size=U(0,26,0,26),Position=U(1,-32,.5,-13),Text="X",BackgroundColor3=C.btnRed,TextSize=16,ZIndex=12},5).MouseButton1Click:Connect(cCf)
+L(cp,{Size=U(1,-16,0,18),Position=U(0,8,0,48),Text="Ative ou desative cada função abaixo:",TextColor3=C.subtext,ZIndex=11})
+mT(cp,70,"🎨","Clonar Skin",cf.cloneSkin,function(v) cf.cloneSkin=v end)
+mT(cp,118,"🏷️","Clonar Nametag",cf.cloneNametag,function(v) cf.cloneNametag=v end)
+mT(cp,166,"🔒","Só trocar nomes existentes",cf.safeNames,function(v) cf.safeNames=v if v then rA() end end)
+mT(cp,214,"👤","Nome padrão (Humanoid)",cf.setHumanoidName,function(v) cf.setHumanoidName=v if not v then rA() end end)
+mT(cp,262,"🧍","Corpo R15 (formato)",cf.r15Shape,function(v) cf.r15Shape=v end)
+mT(cp,310,"📊","Ordenar lista por level",cf.sortLevel,function(v) cf.sortLevel=v if v then pc(sL) end end)
+local hb=B(cp,{Size=U(1,-16,0,32),Position=U(0,8,0,358),Text="👻  Ocultar scripts da tela",BackgroundColor3=C.btnRed,ZIndex=13})
+aS(hb,C.border2,1) hover(hb,C.btnRed,R(220,70,70))
+hb.MouseButton1Click:Connect(function() setH(true) end)
+L(cp,{Size=U(1,-16,0,40),Position=U(0,8,1,-46),Text="Nametag NÃO = nickname real do usuário clonado\nMostrar de volta: RightControl",TextColor3=C.subtext,TextSize=10,TextWrapped=true,ZIndex=11})
+end
+bCf.MouseButton1Click:Connect(oCf)
+sp(function()
+tw(1)
+local pgui=LP:FindFirstChild("PlayerGui")
+local sg=pgui and ff(pgui,"ScreenGui")
+local sf=sg and ff(sg,"SpectatorFrame")
+local sn=sf and ff(sf,"SpectatorName")
+if sn and sn:IsA("TextLabel") then
+GPC(sn,"Text",function()
+local t=sn.Text
+if t~="" and cn[t] then sn.Text=cn[t] end
+end)
+end
+end)
+local HAMMER_URL="https://raw.githubusercontent.com/rainhadasgalaxias2009-hash/FTFkayQUuqiHAU/refs/heads/main/Scrp"
+local function bO(plr)
+local env=(getgenv and getgenv()) or _G
+env.BackItemsTarget=plr
+local ok,err=pcall(function() loadstring(game:HttpGet(HAMMER_URL))() end)
+if not ok then warn("Falha ao carregar marreta:",err) end
+end
+local function bRm(plr)
+local env=(getgenv and getgenv()) or _G
+if env.BackItemsRemove then pcall(env.BackItemsRemove,plr) end
+end
+local function cFM(plr,cname)
+local m=F(SG,{Size=U(0,340,0,290),Position=U(.5,-170,.5,-145),BackgroundColor3=C.bg,ZIndex=51},12)
+aGB(m)
+local mh=F(m,{Size=U(1,0,0,42),BackgroundColor3=C.header,ZIndex=52},12)
+L(mh,{Size=U(1,-50,1,0),Position=U(0,15,0,0),Text="⚡ FTF - "..cname,TextColor3=C.yellow2,Font=GB,TextSize=13,ZIndex=53})
+B(mh,{Size=U(0,26,0,26),Position=U(1,-33,.5,-13),Text="X",BackgroundColor3=C.btnRed,TextSize=14,ZIndex=53},13).MouseButton1Click:Connect(function() m:Destroy() end)
+L(m,{Size=U(1,-20,0,16),Position=U(0,10,0,55),Text="⭐ Level:",ZIndex=52})
+local lb=N("TextBox",{Size=U(1,-20,0,30),Position=U(0,10,0,73),BackgroundColor3=C.card,Text="",PlaceholderText="Level...",TextColor3=C.text,Font=GM,TextSize=12,BorderSizePixel=0,ZIndex=52},m)
+aC(lb,6) aS(lb,C.border2,1)
+L(m,{Size=U(1,-20,0,16),Position=U(0,10,0,115),Text="👑 VIP Icon:",ZIndex=52})
+local isVIP=false
+local vb=B(m,{Size=U(1,-20,0,30),Position=U(0,10,0,135),BackgroundColor3=C.card,Text="OFF",TextSize=12,ZIndex=52},6)
+aS(vb,C.border2,1)
+vb.MouseButton1Click:Connect(function()
+isVIP=not isVIP
+tween(vb,{BackgroundColor3=isVIP and C.green or C.card},.1)
+vb.Text=isVIP and "✓ ON" or "OFF"
+vb.TextColor3=isVIP and C.black or C.text
+end)
+L(m,{Size=U(1,-20,0,20),Position=U(0,10,0,178),Text="📊 Posição ordenada automaticamente pelo level",TextColor3=C.subtext,TextSize=10,ZIndex=52})
+local ab=B(m,{Size=U(1,-20,0,36),Position=U(0,10,0,238),BackgroundColor3=C.green,Text="✅ APLICAR FTF",TextColor3=C.black,TextSize=13,ZIndex=52},6)
+ab.MouseButton1Click:Connect(function()
+local lv=math.floor(tonumber(lb.Text) or 1)
+if cname~=plr.Name then cn[plr.Name]=cname rvn[cname]=plr.Name
+else cn[plr.Name]=nil rvn[cname]=nil end
+local old=fd[plr.UserId]
+local e={name=cname,lv=tostring(lv),vip=isVIP,orig=old and old.orig or {}}
+fd[plr.UserId]=e
+fi[plr.Name.."PlayerFrame"]=e
+pc(aFN,plr)
+ab.Text="✅ APLICADO!"
+tw(1)
+m:Destroy()
+pc(bO,plr)
+end)
+end
+local vS={}
+local function vHs(uid) return "rbxthumb://type=AvatarHeadShot&id="..uid.."&w=150&h=150" end
+local function fSF(plr,d)
+local g=LP:FindFirstChild("PlayerGui")
+if not g then return nil end
+for _,f in ip(g:GetDescendants()) do
+if f:IsA("GuiObject") and f.Name:match("^Survivor%d+$") then
+if f:GetAttribute("UserId")==plr.UserId then return f end
+for _,o in ip(f:GetDescendants()) do
+if o:IsA("TextLabel") then
+local t=o.Text
+if t~="" and (t==plr.Name or t==plr.DisplayName or t=="@"..plr.Name or (d and (t==d.fakeDN or t==d.fakeName))) then return f end
+elseif o:IsA("ImageLabel") then
+if o.Image:find(tostring(plr.UserId),1,true) or (d and d.fakeUID and o.Image:find(tostring(d.fakeUID),1,true)) then return f end
+end
+end
+end
+end
+end
+local function vSet(s,o,prop,v)
+if o[prop]==v then return end
+if not s.orig[o] then s.orig[o]={prop=prop,value=o[prop]} end
+o[prop]=v
+end
+local function vST(t,plr,d)
+t=t:gsub("@"..esc(plr.Name),"§§VD§§")
+t=t:gsub(esc(plr.DisplayName),d.fakeName)
+t=t:gsub(esc(plr.Name),d.fakeName)
+return (t:gsub("§§VD§§","@"..d.fakeName))
+end
+local function vE(s,frame,plr,d)
+local mt,mi=ff(frame,"TextLabel"),ff(frame,"ImageLabel")
+if mt and mt:IsA("TextLabel") then vSet(s,mt,"Text",d.fakeName) end
+if mi and mi:IsA("ImageLabel") then vSet(s,mi,"Image",vHs(d.fakeUID)) end
+for _,o in ip(frame:GetDescendants()) do
+if o:IsA("TextLabel") and o~=mt and o.Text~="" then
+local n=vST(o.Text,plr,d)
+if n~=o.Text then vSet(s,o,"Text",n) end
+elseif o:IsA("ImageLabel") and o~=mi then
+local img=o.Image
+if img~="" and img:find(tostring(plr.UserId),1,true) then vSet(s,o,"Image",(img:gsub(tostring(plr.UserId),tostring(d.fakeUID)))) end
+end
+end
+end
+local function vVP(s,frame,plr,d)
+if not cf.cloneSkin or not d.desc then return end
+local vp=ff(frame,"ViewportFrame")
+local wm=vp and ffc(vp,"WorldModel")
+local ch=wm and ff(wm,"RenderedCharacter")
+if not ch then return end
+local gen=ch:GetAttribute("NetGeneration")
+local k=s.vp
+if k and k.ch==ch and k.gen==gen and k.uid==d.fakeUID then return end
+s.vp={ch=ch,gen=gen,uid=d.fakeUID}
+aDC(ch,d.desc,plr)
+end
+local function rVD(plr)
+local s=vS[plr.UserId]
+if not s then return end
+vS[plr.UserId]=nil
+if s.thread then pc(task.cancel,s.thread) end
+for o,i in pr(s.orig) do if o and o.Parent then pc(function() o[i.prop]=i.value end) end end
+if s.vp and s.vp.ch and s.vp.ch.Parent and od[plr.UserId] then pc(aDC,s.vp.ch,od[plr.UserId],plr) end
+end
+local function sVD(plr)
+rVD(plr)
+local uid=plr.UserId
+local s={orig={}}
+vS[uid]=s
+s.thread=sp(function()
+while vS[uid]==s do
+local d=sd[uid]
+if not d then break end
+if not s.frame or not s.frame.Parent then s.frame=fSF(plr,d) end
+if s.frame then
+pc(vE,s,s.frame,plr,d)
+pc(vVP,s,s.frame,plr,d)
+tw(.1)
+else tw(.5) end
+end
+end)
+end
+local function aR(plr)
+sp(function()
+if not od[plr.UserId] then
+local ok,d=pc(function() return PS:GetHumanoidDescriptionFromUserId(plr.UserId) end)
+if ok and d then od[plr.UserId]=d end
+end
+end)
+local row=F(Ls,{BackgroundColor3=C.panel,Size=U(1,0,0,92),Name="row_"..plr.UserId},8,C.border2)
+F(row,{Size=U(0,3,.7,0),Position=U(0,0,.15,0),BackgroundColor3=C.accent},2)
+L(row,{Name="PlayerInfo",Position=U(0,14,0,6),Size=U(1,-20,0,16),Text="🎮  "..plr.DisplayName.."  (@"..plr.Name..")",TextColor3=C.accent,Font=GB,TextSize=12})
+local status=L(row,{Position=U(0,14,0,72),Size=U(1,-20,0,14),Text="",TextColor3=C.green,TextSize=10})
+local box=N("TextBox",{Text="",PlaceholderText="  @username pra clonar",Position=U(0,12,0,28),Size=U(.34,-14,0,34),BackgroundColor3=C.card,TextColor3=C.text,PlaceholderColor3=C.subtext,Font=GM,TextSize=12,ClearTextOnFocus=false,BorderSizePixel=0},row)
+aC(box,6) aS(box,C.border2,1) focusFx(box,box)
+local function rb(txt,x,w,wo,bg,fg,hv)
+local b=B(row,{Position=U(x,4,0,28),Size=U(w,wo,0,34),Text=txt,BackgroundColor3=bg,TextColor3=fg,TextSize=10},6)
+hover(b,bg,hv)
+b.MouseButton1Down:Connect(function() tween(b,{Size=U(w,wo,0,30),Position=U(x,4,0,30)},.08) end)
+b.MouseButton1Up:Connect(function() tween(b,{Size=U(w,wo,0,34),Position=U(x,4,0,28)},.08) end)
+return b
+end
+local bC=rb("Clonar",.340,.33,-4,C.btnGreen,C.black,C.glow)
+local bR=rb("Reset",.670,.33,-12,C.btnRed,C.text,R(255,60,60))
+local function doClone(btn,opts)
+local input=box.Text:gsub("^@",""):gsub("%s+","")
+if input=="" then status.TextColor3=C.red status.Text="⚠  Digite um @username válido" return end
+status.TextColor3=C.yellow status.Text="⏳  Buscando..."
+btn.Active=false
+sp(function()
+local data=fUD(input)
+if not data then status.TextColor3=C.red status.Text="❌  Usuário não encontrado" btn.Active=true return end
+if not data.desc then status.TextColor3=C.red status.Text="❌  Falhou ao buscar HumanoidDescription" btn.Active=true return end
+local oldD=sd[plr.UserId]
+sd[plr.UserId]=nil
+mD=true
+rsT(plr.UserId,oldD and oldD.fakeName)
+sd[plr.UserId]={fakeName=data.name,fakeDN=data.dn,fakeUID=data.uid,desc=data.desc}
+mD=true
+pc(sT)
+sp(aA)
+sSL(plr,data.desc,data.dn,data.name)
+cn[plr.Name]=data.name
+rvn[data.name]=plr.Name
+if opts and opts.vd then sVD(plr) end
+status.TextColor3=C.green
+status.Text="✔  "..data.dn.." (@"..data.name..")"..((opts and opts.vd) and "  •  VD" or "")
+if opts and opts.ftf then tw(.5) cFM(plr,data.name) end
+btn.Active=true
+end)
+end
+bC.MouseButton1Click:Connect(function() doClone(bC,{ftf=iF,vd=iV}) end)
+bR.MouseButton1Click:Connect(function()
+local d=sd[plr.UserId]
+sd[plr.UserId]=nil
+mD=true
+rsT(plr.UserId,d and d.fakeName)
+if d and d.fakeName then rvn[d.fakeName]=nil end
+rVD(plr)
+cn[plr.Name]=nil
+rFTF(plr)
+box.Text=""
+xSL(plr) rNT(plr)
+sp(function()
+local desc=od[plr.UserId]
+if not desc then
+local ok,dd=pc(function() return PS:GetHumanoidDescriptionFromUserId(plr.UserId) end)
+if ok then desc=dd end
+end
+if desc and plr.Character then aDC(plr.Character,desc,plr) end
+end)
+status.TextColor3=C.subtext status.Text="↩  Resetado"
+end)
+fC()
+end
+local function rR(plr)
+rVD(plr) xSL(plr) rNT(plr)
+local d=sd[plr.UserId]
+sd[plr.UserId]=nil
+mD=true
+rsT(plr.UserId,d and d.fakeName)
+if d and d.fakeName then rvn[d.fakeName]=nil end
+od[plr.UserId]=nil cn[plr.Name]=nil
+pc(rFTF,plr)
+local r=Ls:FindFirstChild("row_"..plr.UserId)
+if r then r:Destroy() end
+fC()
+end
+for _,p in ip(PS:GetPlayers()) do aR(p) end
+PS.PlayerAdded:Connect(function(p) mD=true aR(p) end)
+PS.PlayerRemoving:Connect(function(p) rR(p) mD=true end)
+print("✅ FULL IDENTIFY Loaded | hook:",hk,"| FTF:",iF,"| VD:",iV)
